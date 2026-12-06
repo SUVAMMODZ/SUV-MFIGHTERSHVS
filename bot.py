@@ -9,7 +9,7 @@ from pytgcalls.types import MediaStream
 
 logging.basicConfig(level=logging.INFO)
 
-# ---------- Environment Variables (Render में सेट करें) ----------
+# ---------- Environment Variables ----------
 API_ID = int(os.environ.get("API_ID"))
 API_HASH = os.environ.get("API_HASH")
 BOT_TOKEN = os.environ.get("BOT_TOKEN")
@@ -20,7 +20,7 @@ bot = Client("my_bot", api_id=API_ID, api_hash=API_HASH, bot_token=BOT_TOKEN, in
 user = Client("my_user", api_id=API_ID, api_hash=API_HASH, session_string=SESSION_STRING, in_memory=True)
 call_py = PyTgCalls(user)
 
-# ---------- Simple Local Storage ----------
+# ---------- Local Storage ----------
 DATA_FILE = "data.json"
 RECORDINGS_DIR = "recordings"
 os.makedirs(RECORDINGS_DIR, exist_ok=True)
@@ -94,7 +94,6 @@ async def receive_group_id(client, message: Message):
         data["is_playing"] = False
         save_data(data)
         await message.reply_text(f"✅ Group ID सेट हो गया: `{text}`\nअब बॉट Voice Chat शुरू करेगा।")
-        # Start streaming automatically
         asyncio.create_task(start_streaming())
     else:
         await message.reply_text("❌ अमान्य Group ID। कृपया `-100...` या `@username` भेजें।")
@@ -127,7 +126,7 @@ async def main():
     await user.start()
     await call_py.start()
     print("✅ Bot और Userbot दोनों चालू हैं।")
-    await asyncio.Event().wait()  # Run forever
+    await asyncio.Event().wait()
 
 if __name__ == "__main__":
     asyncio.run(main())
